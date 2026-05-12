@@ -1,50 +1,66 @@
-# Welcome to your Expo app 👋
+# Notes App UI
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
+This project is a React Native Notes App User Interface built with Expo. It provides a clean, responsive, and visually distinct interface featuring a custom neon aesthetic that adapts to both light and dark environments. 
 
-## Get started
+## Screenshots
 
-1. Install dependencies
+| Dark Theme Landing Page | Light Theme Landing Page | Add Note Editor | Note UI Details |
+| :---: | :---: | :---: | :---: |
+| ![Dark Theme Landing Page](./assets/images/dark-landing-page.jpeg) | ![Light Theme Landing Page](./assets/images/light-landing-page.jpeg) | ![Add Note Editor](./assets/images/add-note.jpeg) | ![Note UI Details](./assets/images/note-ui.jpeg) |
 
-   ```bash
-   npm install
-   ```
+## Features
+- **Notes Listing Screen:** Displays a scrollable grid or list of notes using `FlatList`. Includes a functional search input to filter notes and a custom theme toggle switch.
+- **Note Editor Screen:** A detailed view for creating or editing notes. It features a large title input, a multiline content area, and a custom header featuring an image background.
+- **Responsive Layout:** The application automatically adapts its layout based on screen size, switching between a single-column and multi-column grid on larger devices (such as tablets).
+- **Dynamic Theming:** Supports both system-level and manual theme switching between Light and Dark modes. The design utilizes a striking neon accent scheme with a stark white background in light mode and a deep dark background in dark mode.
 
-2. Start the app
+## Implementation Details
 
-   ```bash
-   npx expo start
-   ```
+### Core Components
+The UI is constructed from React Native core components to ensure optimal performance and a native feel:
+- `View` and `Text` for fundamental structure and typography.
+- `FlatList` for efficient rendering of the note items.
+- `TextInput` for the search filter and note editor fields.
+- `Pressable` for interactive elements such as cards, custom navigation buttons, and the Floating Action Button.
+- `Switch` for the custom theme toggle.
+- `KeyboardAvoidingView` to ensure input fields remain visible and accessible when the on-screen keyboard is active.
+- `ImageBackground` to construct the visually engaging header in the editor screen.
 
-In the output, you'll find options to open the app in a
+### React Hooks
+- `useColorScheme`: Utilized to initialize the application theme based on the user's system preferences.
+- `useWindowDimensions`: Employed to dynamically adjust layout properties, such as the number of columns in the `FlatList` and the editor container width, ensuring a responsive experience across phones and tablets.
+- `useState`: Used for local state management, including search queries, editor input, and manual theme overrides.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Styling Practices
+Styles are strictly managed using standard styling best practices:
+- `StyleSheet.create()` is used to define all static styles, keeping the code clean, readable, and performant.
+- `StyleSheet.compose()` and `StyleSheet.flatten()` are utilized extensively within `Pressable` components to efficiently merge static styles with dynamic, state-driven styles (such as active press states and neon shadow effects).
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Getting Started
 
-## Get a fresh project
+### Prerequisites
+- Node.js installed on your system.
+- Expo CLI and the Expo Go application installed on your mobile device for physical testing.
 
-When you're ready, run:
+### Installation
+Install dependencies via npm:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Running the Project
+Start the Expo development server:
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+If you are developing on a different network than your mobile device, you can use the tunnel option:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo start --tunnel
+```
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Scan the provided QR code with the Expo Go app on your physical device, or press `a` to open on an Android emulator or `i` for an iOS simulator.
